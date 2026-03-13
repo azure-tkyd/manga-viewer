@@ -1,0 +1,22 @@
+services:
+  manga-viewer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: manga-viewer
+    working_dir: /app
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+      - cargo_cache:/root/.cargo
+    ports:
+      - "1420:1420"  # Tauri開発サーバー
+      - "5174:5173"  # Vite開発サーバー
+    stdin_open: true
+    tty: true
+    environment:
+      - NODE_ENV=development
+
+volumes:
+  node_modules:
+  cargo_cache:
